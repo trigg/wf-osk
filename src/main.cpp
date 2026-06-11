@@ -1,3 +1,4 @@
+#include "gtkmm/gesture.h"
 #include "gtkmm/gestureclick.h"
 #include "osk.hpp"
 #include <getopt.h>
@@ -31,7 +32,7 @@ KeyButton::KeyButton(Key key, int width, int height)
     this->button.set_size_request(width, height);
     this->button.set_label(key.text);
 
-    auto click_gesture = Gtk::GestureClick::create();
+    click_gesture = Gtk::GestureClick::create();
 
     click_gesture->signal_pressed().connect(
         sigc::mem_fun(*this, &KeyButton::on_pressed));
@@ -43,11 +44,14 @@ KeyButton::KeyButton(Key key, int width, int height)
 
 void KeyButton::on_pressed(int button, double x, double y)
 {
+    std::cout << "Pressed" << std::endl;
     auto& keyboard = Keyboard::get();
     if (IS_COMMAND(this->code))
     {
         return;
     }
+
+    click_gesture->set_state(Gtk::EventSequenceState::CLAIMED);
 
     if (this->code & USE_SHIFT)
     {
@@ -60,6 +64,7 @@ void KeyButton::on_pressed(int button, double x, double y)
 
 void KeyButton::on_released(int button, double x, double y)
 {
+    std::cout << "Released" << std::endl;
     auto& keyboard = Keyboard::get();
     if (IS_COMMAND(this->code))
     {

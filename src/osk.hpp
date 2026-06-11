@@ -7,6 +7,7 @@
 #include <gtkmm.h>
 
 #include "gtkmm/enums.h"
+#include "gtkmm/gestureclick.h"
 #include "virtual-keyboard.hpp"
 #include "wayland-window.hpp"
 
@@ -34,6 +35,7 @@ struct KeyButton
   private:
     void on_pressed(int, double, double);
     void on_released(int, double, double);
+    std::shared_ptr<Gtk::GestureClick> click_gesture;
 };
 
 struct KeyboardRow
