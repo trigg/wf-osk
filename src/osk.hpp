@@ -6,6 +6,7 @@
 
 #include <gtkmm.h>
 
+#include "gtkmm/enums.h"
 #include "virtual-keyboard.hpp"
 #include "wayland-window.hpp"
 
@@ -31,13 +32,13 @@ struct KeyButton
     KeyButton(Key key, int width, int height);
 
   private:
-    void on_pressed();
-    void on_released();
+    void on_pressed(int, double, double);
+    void on_released(int, double, double);
 };
 
 struct KeyboardRow
 {
-    Gtk::HBox box;
+    Gtk::Box box;
     std::vector<std::unique_ptr<KeyButton>> keys;
 
     KeyboardRow(std::vector<Key> keys,
@@ -46,7 +47,7 @@ struct KeyboardRow
 
 struct KeyboardLayout
 {
-    Gtk::VBox box;
+    Gtk::Box box;
     std::vector<std::unique_ptr<KeyboardRow>> rows;
 
     KeyboardLayout(std::vector<std::vector<Key>> keys,

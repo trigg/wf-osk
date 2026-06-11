@@ -1,3 +1,4 @@
+#include "gtkmm/gestureclick.h"
 #include "osk.hpp"
 #include <getopt.h>
 #include <iostream>
@@ -30,13 +31,17 @@ KeyButton::KeyButton(Key key, int width, int height)
     this->button.set_size_request(width, height);
     this->button.set_label(key.text);
 
-    this->button.signal_pressed().connect_notify(
-        sigc::mem_fun(this, &KeyButton::on_pressed));
-    this->button.signal_released().connect_notify(
-        sigc::mem_fun(this, &KeyButton::on_released));
+    auto click_gesture = Gtk::GestureClick::create();
+
+    click_gesture->signal_pressed().connect(
+        sigc::mem_fun(*this, &KeyButton::on_pressed));
+    click_gesture->signal_released().connect(
+        sigc::mem_fun(*this, &KeyButton::on_released));
+
+    this->button.add_controller(click_gesture);
 }
 
-void KeyButton::on_pressed()
+void KeyButton::on_pressed(int button, double x, double y)
 {
     auto& keyboard = Keyboard::get();
     if (IS_COMMAND(this->code))
@@ -53,7 +58,7 @@ void KeyButton::on_pressed()
         WL_KEYBOARD_KEY_STATE_PRESSED);
 }
 
-void KeyButton::on_released()
+void KeyButton::on_released(int button, double x, double y)
 {
     auto& keyboard = Keyboard::get();
     if (IS_COMMAND(this->code))
@@ -87,13 +92,14 @@ KeyboardRow::KeyboardRow(std::vector<Key> keys,
     {
         this->keys.emplace_back(std::make_unique<KeyButton>(key, int(key.width / sum * total_buttons),
             height));
-        this->box.pack_start(this->keys.back()->button);
+        this->box.append(this->keys.back()->button);
     }
 }
 
 KeyboardLayout::KeyboardLayout(std::vector<std::vector<Key>> keys,
     int32_t width, int32_t height)
 {
+    box.set_orientation(Gtk::Orientation::VERTICAL);
     box.set_spacing(spacing);
     int total_spacing = std::min((int)keys.size() - 1, 0) * spacing;
 
@@ -102,7 +108,7 @@ KeyboardLayout::KeyboardLayout(std::vector<std::vector<Key>> keys,
     {
         this->rows.emplace_back(
             std::make_unique<KeyboardRow>(row, width, row_height));
-        this->box.pack_start(this->rows.back()->box);
+        this->box.append(this->rows.back()->box);
     }
 }
 
@@ -215,5 +221,9 @@ int main(int argc, char **argv)
 
     auto app = Gtk::Application::create();
     wf::osk::Keyboard::create();
-    return app->run(wf::osk::Keyboard::get().get_window());
+    app->signal_activate().connect([app] ()
+    {
+        app->add_window(wf::osk::Keyboard::get().get_window());
+    });
+    return app->run();
 }

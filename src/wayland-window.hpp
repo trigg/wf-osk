@@ -1,9 +1,8 @@
 #pragma once
 
-#include <gtkmm/hvbox.h>
+#include <gtkmm/box.h>
 #include <gtkmm/button.h>
 #include <gtkmm/window.h>
-#include <gtkmm/eventbox.h>
 #include <gtkmm/gesturedrag.h>
 #include <gtkmm/headerbar.h>
 #include <wayfire-shell-unstable-v2-client-protocol.h>
@@ -35,8 +34,8 @@ class WaylandWindow : public Gtk::Window
     Gtk::Button bottom_button;
 
 
-    Gtk::HBox headerbar_box;
-    Gtk::VBox layout_box;
+    Gtk::Box headerbar_box;
+    Gtk::Box layout_box;
 
     int32_t check_anchor(std::string anchor);
     void init(int width, int height, std::string anchor);

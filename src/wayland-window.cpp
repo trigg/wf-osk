@@ -1,11 +1,11 @@
 #include "wayland-window.hpp"
+#include "gtkmm/enums.h"
 #include <iostream>
 #include <algorithm>
-#include <gtkmm/icontheme.h>
-#include <gtkmm/main.h>
-#include <gdk/gdkwayland.h>
+#include <gtkmm.h>
+#include <gdk/wayland/gdkwayland.h>
 #include <wayland-client.h>
-#include <gtk-layer-shell.h>
+#include <gtk4-layer-shell.h>
 #include <gtkmm/headerbar.h>
 
 #include <gdkmm/display.h>
@@ -124,9 +124,9 @@ void WaylandWindow::init(int width, int height, std::string anchor)
     }
 
     this->set_size_request(width, height);
-    this->show_all();
-    auto gdk_window = this->get_window()->gobj();
-    auto surface    = gdk_wayland_window_get_wl_surface(gdk_window);
+    this->show();
+    auto gdk_window = this->get_surface()->gobj();
+    auto surface    = gdk_wayland_surface_get_wl_surface(gdk_window);
 
     if (surface && WaylandDisplay::get().zwf_manager)
     {
@@ -148,61 +148,40 @@ void WaylandWindow::init_headerbar(int headerbar_size)
         button->set_size_request(button_size, button_size);
         button->set_margin_bottom(OSK_SPACING);
         button->set_margin_top(OSK_SPACING);
-        button->set_margin_left(OSK_SPACING);
-        button->set_margin_right(OSK_SPACING);
+        button->set_margin_start(OSK_SPACING);
+        button->set_margin_end(OSK_SPACING);
     }
 
-    static const std::map<Gtk::BuiltinIconSize, int> gtk_size_map = {
-        {Gtk::ICON_SIZE_MENU, 16},
-        {Gtk::ICON_SIZE_SMALL_TOOLBAR, 16},
-        {Gtk::ICON_SIZE_LARGE_TOOLBAR, 24},
-        {Gtk::ICON_SIZE_BUTTON, 16},
-        {Gtk::ICON_SIZE_DND, 32},
-        {Gtk::ICON_SIZE_DIALOG, 48}
-    };
-
-    Gtk::BuiltinIconSize desired_gtk_icon_size = Gtk::ICON_SIZE_MENU;
-    for (auto [gtk_size, pixel_size] : gtk_size_map)
-    {
-        if (pixel_size <= button_size)
-        {
-            desired_gtk_icon_size = gtk_size;
-        }
-    }
-
-    close_button.set_image_from_icon_name("window-close-symbolic", desired_gtk_icon_size);
-    close_button.signal_clicked().connect_notify([=] ()
+    close_button.set_image_from_icon_name("window-close-symbolic");
+    close_button.signal_clicked().connect([=] ()
     {
         this->get_application()->quit();
-    });
+    }, true);
 
-    top_button.set_image_from_icon_name("pan-up-symbolic", desired_gtk_icon_size);
-    top_button.signal_clicked().connect_notify([=] ()
+    top_button.set_image_from_icon_name("pan-up-symbolic");
+    top_button.signal_clicked().connect([=] ()
     {
         gtk_layer_set_anchor(this->gobj(), GTK_LAYER_SHELL_EDGE_TOP, true);
         gtk_layer_set_anchor(this->gobj(), GTK_LAYER_SHELL_EDGE_BOTTOM, false);
-    });
+    }, true);
 
-    bottom_button.set_image_from_icon_name("pan-down-symbolic", desired_gtk_icon_size);
-    bottom_button.signal_clicked().connect_notify([=] ()
+    bottom_button.set_image_from_icon_name("pan-down-symbolic");
+    bottom_button.signal_clicked().connect([=] ()
     {
         gtk_layer_set_anchor(this->gobj(), GTK_LAYER_SHELL_EDGE_TOP, false);
         gtk_layer_set_anchor(this->gobj(), GTK_LAYER_SHELL_EDGE_BOTTOM, true);
-    });
-
-    // setup move gesture
-    Gtk::HeaderBar bar;
-    headerbar_box.override_background_color(bar.get_style_context()->get_background_color());
+    }, true);
 
     // setup headerbar layout
     headerbar_box.set_size_request(-1, headerbar_size);
-    headerbar_box.pack_end(close_button, false, false);
-    headerbar_box.pack_start(top_button, false, false);
-    headerbar_box.pack_start(bottom_button, false, false);
+    headerbar_box.append(top_button);
+    headerbar_box.append(bottom_button);
+    headerbar_box.append(close_button);
 
-    layout_box.pack_start(headerbar_box);
+    layout_box.set_orientation(Gtk::Orientation::VERTICAL);
+    layout_box.append(headerbar_box);
     layout_box.set_spacing(OSK_SPACING);
-    this->add(layout_box);
+    this->set_child(layout_box);
 }
 
 WaylandWindow::WaylandWindow(int width, int height, std::string anchor, int headerbar_size) :
@@ -220,12 +199,12 @@ void WaylandWindow::set_widget(Gtk::Widget& w)
         this->layout_box.remove(*current_widget);
     }
 
-    this->layout_box.pack_end(w);
+    this->layout_box.append(w);
     current_widget = &w;
 
     w.set_margin_bottom(OSK_SPACING);
-    w.set_margin_left(OSK_SPACING);
-    w.set_margin_right(OSK_SPACING);
-    this->show_all();
+    w.set_margin_start(OSK_SPACING);
+    w.set_margin_end(OSK_SPACING);
+    this->show();
 }
 }

@@ -1,4 +1,5 @@
 #include "virtual-keyboard.hpp"
+#include "gdk/wayland/gdkwayland.h"
 #include "wayland-window.hpp"
 #include "shared/os-compatibility.h"
 
@@ -9,7 +10,6 @@
 
 #include <gdkmm/display.h>
 #include <gdkmm/seat.h>
-#include <gdk/gdkwayland.h>
 
 namespace wf
 {
