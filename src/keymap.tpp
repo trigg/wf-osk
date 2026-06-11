@@ -1,4 +1,5 @@
-static const char keymap[] = "xkb_keymap {\
+static const char keymap[] =
+    "xkb_keymap {\
 xkb_keycodes \"(unnamed)\" {\
         minimum = 8;\
         maximum = 255;\
@@ -1168,67 +1169,67 @@ xkb_compatibility \"(unnamed)\" {\
 xkb_symbols \"(unnamed)\" {\
         name[group1]=\"English (US)\";\
 \
-        key <ESC>                {	[          Escape ] };\
-        key <AE01>               {	[               1,          exclam ] };\
-        key <AE02>               {	[               2,              at ] };\
-        key <AE03>               {	[               3,      numbersign ] };\
-        key <AE04>               {	[               4,          dollar ] };\
-        key <AE05>               {	[               5,         percent ] };\
-        key <AE06>               {	[               6,     asciicircum ] };\
-        key <AE07>               {	[               7,       ampersand ] };\
-        key <AE08>               {	[               8,        asterisk ] };\
-        key <AE09>               {	[               9,       parenleft ] };\
-        key <AE10>               {	[               0,      parenright ] };\
-        key <AE11>               {	[           minus,      underscore ] };\
-        key <AE12>               {	[           equal,            plus ] };\
-        key <BKSP>               {	[       BackSpace,       BackSpace ] };\
-        key <TAB>                {	[             Tab,    ISO_Left_Tab ] };\
-        key <AD01>               {	[               q,               Q, 1 ] };\
-        key <AD02>               {	[               w,               W, 2 ] };\
-        key <AD03>               {	[               e,               E, 3 ] };\
-        key <AD04>               {	[               r,               R, 4 ] };\
-        key <AD05>               {	[               t,               T, 5 ] };\
-        key <AD06>               {	[               y,               Y, 6 ] };\
-        key <AD07>               {	[               u,               U, 7 ] };\
-        key <AD08>               {	[               i,               I, 8 ] };\
-        key <AD09>               {	[               o,               O, 9 ] };\
-        key <AD10>               {	[               p,               P, 0 ] };\
-        key <AD11>               {	[     bracketleft,       braceleft ] };\
-        key <AD12>               {	[    bracketright,      braceright ] };\
-        key <RTRN>               {	[          Return ] };\
-        key <LCTL>               {	[       Control_L ] };\
-        key <AC01>               {	[               a,               A, minus ] };\
-        key <AC02>               {	[               s,               S, at ] };\
-        key <AC03>               {	[               d,               D, asterisk ] };\
-        key <AC04>               {	[               f,               F, asciicircum ] };\
-        key <AC05>               {	[               g,               G, colon ] };\
-        key <AC06>               {	[               h,               H, semicolon ] };\
-        key <AC07>               {	[               j,               J, parenleft ] };\
-        key <AC08>               {	[               k,               K, parenright ] };\
-        key <AC09>               {	[               l,               L, asciitilde ] };\
-        key <AC10>               {	[       semicolon,           colon ] };\
-        key <AC11>               {	[      apostrophe,        quotedbl ] };\
-        key <TLDE>               {	[           grave,      asciitilde ] };\
-        key <LFSH>               {	[         Shift_L ] };\
-        key <BKSL>               {	[       backslash,             bar ] };\
-        key <AB01>               {	[               z,               Z, slash ] };\
-        key <AB02>               {	[               x,               X, apostrophe ] };\
-        key <AB03>               {	[               c,               C, quotedbl ] };\
-        key <AB04>               {	[               v,               V, plus ] };\
-        key <AB05>               {	[               b,               B, equal ] };\
-        key <AB06>               {	[               n,               N, question ] };\
-        key <AB07>               {	[               m,               M, exclam ] };\
-        key <AB08>               {	[           comma,            less, backslash] };\
-        key <AB09>               {	[          period,         greater, bar ] };\
-        key <AB10>               {	[           slash,        question ] };\
-        key <RTSH>               {	[         Shift_R ] };\
+        key <ESC>                {\t[          Escape ] };\
+        key <AE01>               {\t[               1,          exclam ] };\
+        key <AE02>               {\t[               2,              at ] };\
+        key <AE03>               {\t[               3,      numbersign ] };\
+        key <AE04>               {\t[               4,          dollar ] };\
+        key <AE05>               {\t[               5,         percent ] };\
+        key <AE06>               {\t[               6,     asciicircum ] };\
+        key <AE07>               {\t[               7,       ampersand ] };\
+        key <AE08>               {\t[               8,        asterisk ] };\
+        key <AE09>               {\t[               9,       parenleft ] };\
+        key <AE10>               {\t[               0,      parenright ] };\
+        key <AE11>               {\t[           minus,      underscore ] };\
+        key <AE12>               {\t[           equal,            plus ] };\
+        key <BKSP>               {\t[       BackSpace,       BackSpace ] };\
+        key <TAB>                {\t[             Tab,    ISO_Left_Tab ] };\
+        key <AD01>               {\t[               q,               Q, 1 ] };\
+        key <AD02>               {\t[               w,               W, 2 ] };\
+        key <AD03>               {\t[               e,               E, 3 ] };\
+        key <AD04>               {\t[               r,               R, 4 ] };\
+        key <AD05>               {\t[               t,               T, 5 ] };\
+        key <AD06>               {\t[               y,               Y, 6 ] };\
+        key <AD07>               {\t[               u,               U, 7 ] };\
+        key <AD08>               {\t[               i,               I, 8 ] };\
+        key <AD09>               {\t[               o,               O, 9 ] };\
+        key <AD10>               {\t[               p,               P, 0 ] };\
+        key <AD11>               {\t[     bracketleft,       braceleft ] };\
+        key <AD12>               {\t[    bracketright,      braceright ] };\
+        key <RTRN>               {\t[          Return ] };\
+        key <LCTL>               {\t[       Control_L ] };\
+        key <AC01>               {\t[               a,               A, minus ] };\
+        key <AC02>               {\t[               s,               S, at ] };\
+        key <AC03>               {\t[               d,               D, asterisk ] };\
+        key <AC04>               {\t[               f,               F, asciicircum ] };\
+        key <AC05>               {\t[               g,               G, colon ] };\
+        key <AC06>               {\t[               h,               H, semicolon ] };\
+        key <AC07>               {\t[               j,               J, parenleft ] };\
+        key <AC08>               {\t[               k,               K, parenright ] };\
+        key <AC09>               {\t[               l,               L, asciitilde ] };\
+        key <AC10>               {\t[       semicolon,           colon ] };\
+        key <AC11>               {\t[      apostrophe,        quotedbl ] };\
+        key <TLDE>               {\t[           grave,      asciitilde ] };\
+        key <LFSH>               {\t[         Shift_L ] };\
+        key <BKSL>               {\t[       backslash,             bar ] };\
+        key <AB01>               {\t[               z,               Z, slash ] };\
+        key <AB02>               {\t[               x,               X, apostrophe ] };\
+        key <AB03>               {\t[               c,               C, quotedbl ] };\
+        key <AB04>               {\t[               v,               V, plus ] };\
+        key <AB05>               {\t[               b,               B, equal ] };\
+        key <AB06>               {\t[               n,               N, question ] };\
+        key <AB07>               {\t[               m,               M, exclam ] };\
+        key <AB08>               {\t[           comma,            less, backslash] };\
+        key <AB09>               {\t[          period,         greater, bar ] };\
+        key <AB10>               {\t[           slash,        question ] };\
+        key <RTSH>               {\t[         Shift_R ] };\
         key <KPMU>               {\
                 type= \"CTRL+ALT\",\
                 symbols[Group1]= [     KP_Multiply,     KP_Multiply,     KP_Multiply,     KP_Multiply,   XF86ClearGrab ]\
         };\
-        key <LALT>               {	[           Alt_L,          Meta_L ] };\
-        key <SPCE>               {	[           space ] };\
-        key <CAPS>               {	[       Caps_Lock ] };\
+        key <LALT>               {\t[           Alt_L,          Meta_L ] };\
+        key <SPCE>               {\t[           space ] };\
+        key <CAPS>               {\t[       Caps_Lock ] };\
         key <FK01>               {\
                 type= \"CTRL+ALT\",\
                 symbols[Group1]= [              F1,              F1,              F1,              F1, XF86Switch_VT_1 ]\
@@ -1269,29 +1270,29 @@ xkb_symbols \"(unnamed)\" {\
                 type= \"CTRL+ALT\",\
                 symbols[Group1]= [             F10,             F10,             F10,             F10, XF86Switch_VT_10 ]\
         };\
-        key <NMLK>               {	[        Num_Lock ] };\
-        key <SCLK>               {	[     Scroll_Lock ] };\
-        key <KP7>                {	[         KP_Home,            KP_7 ] };\
-        key <KP8>                {	[           KP_Up,            KP_8 ] };\
-        key <KP9>                {	[        KP_Prior,            KP_9 ] };\
+        key <NMLK>               {\t[        Num_Lock ] };\
+        key <SCLK>               {\t[     Scroll_Lock ] };\
+        key <KP7>                {\t[         KP_Home,            KP_7 ] };\
+        key <KP8>                {\t[           KP_Up,            KP_8 ] };\
+        key <KP9>                {\t[        KP_Prior,            KP_9 ] };\
         key <KPSU>               {\
                 type= \"CTRL+ALT\",\
                 symbols[Group1]= [     KP_Subtract,     KP_Subtract,     KP_Subtract,     KP_Subtract,  XF86Prev_VMode ]\
         };\
-        key <KP4>                {	[         KP_Left,            KP_4 ] };\
-        key <KP5>                {	[        KP_Begin,            KP_5 ] };\
-        key <KP6>                {	[        KP_Right,            KP_6 ] };\
+        key <KP4>                {\t[         KP_Left,            KP_4 ] };\
+        key <KP5>                {\t[        KP_Begin,            KP_5 ] };\
+        key <KP6>                {\t[        KP_Right,            KP_6 ] };\
         key <KPAD>               {\
                 type= \"CTRL+ALT\",\
                 symbols[Group1]= [          KP_Add,          KP_Add,          KP_Add,          KP_Add,  XF86Next_VMode ]\
         };\
-        key <KP1>                {	[          KP_End,            KP_1 ] };\
-        key <KP2>                {	[         KP_Down,            KP_2 ] };\
-        key <KP3>                {	[         KP_Next,            KP_3 ] };\
-        key <KP0>                {	[       KP_Insert,            KP_0 ] };\
-        key <KPDL>               {	[       KP_Delete,      KP_Decimal ] };\
-        key <LVL3>               {	[ ISO_Level3_Shift ] };\
-        key <LSGT>               {	[            less,         greater,             bar,       brokenbar ] };\
+        key <KP1>                {\t[          KP_End,            KP_1 ] };\
+        key <KP2>                {\t[         KP_Down,            KP_2 ] };\
+        key <KP3>                {\t[         KP_Next,            KP_3 ] };\
+        key <KP0>                {\t[       KP_Insert,            KP_0 ] };\
+        key <KPDL>               {\t[       KP_Delete,      KP_Decimal ] };\
+        key <LVL3>               {\t[ ISO_Level3_Shift ] };\
+        key <LSGT>               {\t[            less,         greater,             bar,       brokenbar ] };\
         key <FK11>               {\
                 type= \"CTRL+ALT\",\
                 symbols[Group1]= [             F11,             F11,             F11,             F11, XF86Switch_VT_11 ]\
@@ -1300,13 +1301,13 @@ xkb_symbols \"(unnamed)\" {\
                 type= \"CTRL+ALT\",\
                 symbols[Group1]= [             F12,             F12,             F12,             F12, XF86Switch_VT_12 ]\
         };\
-        key <KATA>               {	[        Katakana ] };\
-        key <HIRA>               {	[        Hiragana ] };\
-        key <HENK>               {	[     Henkan_Mode ] };\
-        key <HKTG>               {	[ Hiragana_Katakana ] };\
-        key <MUHE>               {	[        Muhenkan ] };\
-        key <KPEN>               {	[        KP_Enter ] };\
-        key <RCTL>               {	[       Control_R ] };\
+        key <KATA>               {\t[        Katakana ] };\
+        key <HIRA>               {\t[        Hiragana ] };\
+        key <HENK>               {\t[     Henkan_Mode ] };\
+        key <HKTG>               {\t[ Hiragana_Katakana ] };\
+        key <MUHE>               {\t[        Muhenkan ] };\
+        key <KPEN>               {\t[        KP_Enter ] };\
+        key <RCTL>               {\t[       Control_R ] };\
         key <KPDV>               {\
                 type= \"CTRL+ALT\",\
                 symbols[Group1]= [       KP_Divide,       KP_Divide,       KP_Divide,       KP_Divide,      XF86Ungrab ]\
@@ -1319,136 +1320,136 @@ xkb_symbols \"(unnamed)\" {\
                 type= \"TWO_LEVEL\",\
                 symbols[Group1]= [           Alt_R,          Meta_R ]\
         };\
-        key <LNFD>               {	[        Linefeed ] };\
-        key <HOME>               {	[            Home ] };\
-        key <UP>                 {	[              Up ] };\
-        key <PGUP>               {	[           Prior ] };\
-        key <LEFT>               {	[            Left ] };\
-        key <RGHT>               {	[           Right ] };\
-        key <END>                {	[             End ] };\
-        key <DOWN>               {	[            Down ] };\
-        key <PGDN>               {	[            Next ] };\
-        key <INS>                {	[          Insert ] };\
-        key <DELE>               {	[          Delete ] };\
-        key <MUTE>               {	[   XF86AudioMute ] };\
-        key <VOL->               {	[ XF86AudioLowerVolume ] };\
-        key <VOL+>               {	[ XF86AudioRaiseVolume ] };\
-        key <POWR>               {	[    XF86PowerOff ] };\
-        key <KPEQ>               {	[        KP_Equal ] };\
-        key <I126>               {	[       plusminus ] };\
+        key <LNFD>               {\t[        Linefeed ] };\
+        key <HOME>               {\t[            Home ] };\
+        key <UP>                 {\t[              Up ] };\
+        key <PGUP>               {\t[           Prior ] };\
+        key <LEFT>               {\t[            Left ] };\
+        key <RGHT>               {\t[           Right ] };\
+        key <END>                {\t[             End ] };\
+        key <DOWN>               {\t[            Down ] };\
+        key <PGDN>               {\t[            Next ] };\
+        key <INS>                {\t[          Insert ] };\
+        key <DELE>               {\t[          Delete ] };\
+        key <MUTE>               {\t[   XF86AudioMute ] };\
+        key <VOL->               {\t[ XF86AudioLowerVolume ] };\
+        key <VOL+>               {\t[ XF86AudioRaiseVolume ] };\
+        key <POWR>               {\t[    XF86PowerOff ] };\
+        key <KPEQ>               {\t[        KP_Equal ] };\
+        key <I126>               {\t[       plusminus ] };\
         key <PAUS>               {\
                 type= \"PC_CONTROL_LEVEL2\",\
                 symbols[Group1]= [           Pause,           Break ]\
         };\
-        key <I128>               {	[     XF86LaunchA ] };\
-        key <I129>               {	[      KP_Decimal,      KP_Decimal ] };\
-        key <HNGL>               {	[          Hangul ] };\
-        key <HJCV>               {	[    Hangul_Hanja ] };\
-        key <LWIN>               {	[         Super_L ] };\
-        key <RWIN>               {	[         Super_R ] };\
-        key <COMP>               {	[            Menu ] };\
-        key <STOP>               {	[          Cancel ] };\
-        key <AGAI>               {	[            Redo ] };\
-        key <PROP>               {	[        SunProps ] };\
-        key <UNDO>               {	[            Undo ] };\
-        key <FRNT>               {	[        SunFront ] };\
-        key <COPY>               {	[        XF86Copy ] };\
-        key <OPEN>               {	[        XF86Open ] };\
-        key <PAST>               {	[       XF86Paste ] };\
-        key <FIND>               {	[            Find ] };\
-        key <CUT>                {	[         XF86Cut ] };\
-        key <HELP>               {	[            Help ] };\
-        key <I147>               {	[      XF86MenuKB ] };\
-        key <I148>               {	[  XF86Calculator ] };\
-        key <I150>               {	[       XF86Sleep ] };\
-        key <I151>               {	[      XF86WakeUp ] };\
-        key <I152>               {	[    XF86Explorer ] };\
-        key <I153>               {	[        XF86Send ] };\
-        key <I155>               {	[        XF86Xfer ] };\
-        key <I156>               {	[     XF86Launch1 ] };\
-        key <I157>               {	[     XF86Launch2 ] };\
-        key <I158>               {	[         XF86WWW ] };\
-        key <I159>               {	[         XF86DOS ] };\
-        key <I160>               {	[ XF86ScreenSaver ] };\
-        key <I161>               {	[ XF86RotateWindows ] };\
-        key <I162>               {	[    XF86TaskPane ] };\
-        key <I163>               {	[        XF86Mail ] };\
-        key <I164>               {	[   XF86Favorites ] };\
-        key <I165>               {	[  XF86MyComputer ] };\
-        key <I166>               {	[        XF86Back ] };\
-        key <I167>               {	[     XF86Forward ] };\
-        key <I169>               {	[       XF86Eject ] };\
-        key <I170>               {	[       XF86Eject,       XF86Eject ] };\
-        key <I171>               {	[   XF86AudioNext ] };\
-        key <I172>               {	[   XF86AudioPlay,  XF86AudioPause ] };\
-        key <I173>               {	[   XF86AudioPrev ] };\
-        key <I174>               {	[   XF86AudioStop,       XF86Eject ] };\
-        key <I175>               {	[ XF86AudioRecord ] };\
-        key <I176>               {	[ XF86AudioRewind ] };\
-        key <I177>               {	[       XF86Phone ] };\
-        key <I179>               {	[       XF86Tools ] };\
-        key <I180>               {	[    XF86HomePage ] };\
-        key <I181>               {	[      XF86Reload ] };\
-        key <I182>               {	[       XF86Close ] };\
-        key <I185>               {	[    XF86ScrollUp ] };\
-        key <I186>               {	[  XF86ScrollDown ] };\
-        key <I187>               {	[       parenleft ] };\
-        key <I188>               {	[      parenright ] };\
-        key <I189>               {	[         XF86New ] };\
-        key <I190>               {	[            Redo ] };\
-        key <FK13>               {	[       XF86Tools ] };\
-        key <FK14>               {	[     XF86Launch5 ] };\
-        key <FK15>               {	[     XF86Launch6 ] };\
-        key <FK16>               {	[     XF86Launch7 ] };\
-        key <FK17>               {	[     XF86Launch8 ] };\
-        key <FK18>               {	[     XF86Launch9 ] };\
-        key <FK20>               {	[ XF86AudioMicMute ] };\
-        key <FK21>               {	[ XF86TouchpadToggle ] };\
-        key <FK22>               {	[  XF86TouchpadOn ] };\
-        key <FK23>               {	[ XF86TouchpadOff ] };\
-        key <MDSW>               {	[     Mode_switch ] };\
-        key <ALT>                {	[        NoSymbol,           Alt_L ] };\
-        key <META>               {	[        NoSymbol,          Meta_L ] };\
-        key <SUPR>               {	[        NoSymbol,         Super_L ] };\
-        key <HYPR>               {	[        NoSymbol,         Hyper_L ] };\
-        key <I208>               {	[   XF86AudioPlay ] };\
-        key <I209>               {	[  XF86AudioPause ] };\
-        key <I210>               {	[     XF86Launch3 ] };\
-        key <I211>               {	[     XF86Launch4 ] };\
-        key <I212>               {	[     XF86LaunchB ] };\
-        key <I213>               {	[     XF86Suspend ] };\
-        key <I214>               {	[       XF86Close ] };\
-        key <I215>               {	[   XF86AudioPlay ] };\
-        key <I216>               {	[ XF86AudioForward ] };\
-        key <I218>               {	[           Print ] };\
-        key <I220>               {	[      XF86WebCam ] };\
-        key <I221>               {	[ XF86AudioPreset ] };\
-        key <I223>               {	[        XF86Mail ] };\
-        key <I224>               {	[   XF86Messenger ] };\
-        key <I225>               {	[      XF86Search ] };\
-        key <I226>               {	[          XF86Go ] };\
-        key <I227>               {	[     XF86Finance ] };\
-        key <I228>               {	[        XF86Game ] };\
-        key <I229>               {	[        XF86Shop ] };\
-        key <I231>               {	[          Cancel ] };\
-        key <I232>               {	[ XF86MonBrightnessDown ] };\
-        key <I233>               {	[ XF86MonBrightnessUp ] };\
-        key <I234>               {	[  XF86AudioMedia ] };\
-        key <I235>               {	[     XF86Display ] };\
-        key <I236>               {	[ XF86KbdLightOnOff ] };\
-        key <I237>               {	[ XF86KbdBrightnessDown ] };\
-        key <I238>               {	[ XF86KbdBrightnessUp ] };\
-        key <I239>               {	[        XF86Send ] };\
-        key <I240>               {	[       XF86Reply ] };\
-        key <I241>               {	[ XF86MailForward ] };\
-        key <I242>               {	[        XF86Save ] };\
-        key <I243>               {	[   XF86Documents ] };\
-        key <I244>               {	[     XF86Battery ] };\
-        key <I245>               {	[   XF86Bluetooth ] };\
-        key <I246>               {	[        XF86WLAN ] };\
-        key <I247>               {	[         XF86UWB ] };\
-        key <I254>               {	[        XF86WWAN ] };\
-        key <I255>               {	[      XF86RFKill ] };\
+        key <I128>               {\t[     XF86LaunchA ] };\
+        key <I129>               {\t[      KP_Decimal,      KP_Decimal ] };\
+        key <HNGL>               {\t[          Hangul ] };\
+        key <HJCV>               {\t[    Hangul_Hanja ] };\
+        key <LWIN>               {\t[         Super_L ] };\
+        key <RWIN>               {\t[         Super_R ] };\
+        key <COMP>               {\t[            Menu ] };\
+        key <STOP>               {\t[          Cancel ] };\
+        key <AGAI>               {\t[            Redo ] };\
+        key <PROP>               {\t[        SunProps ] };\
+        key <UNDO>               {\t[            Undo ] };\
+        key <FRNT>               {\t[        SunFront ] };\
+        key <COPY>               {\t[        XF86Copy ] };\
+        key <OPEN>               {\t[        XF86Open ] };\
+        key <PAST>               {\t[       XF86Paste ] };\
+        key <FIND>               {\t[            Find ] };\
+        key <CUT>                {\t[         XF86Cut ] };\
+        key <HELP>               {\t[            Help ] };\
+        key <I147>               {\t[      XF86MenuKB ] };\
+        key <I148>               {\t[  XF86Calculator ] };\
+        key <I150>               {\t[       XF86Sleep ] };\
+        key <I151>               {\t[      XF86WakeUp ] };\
+        key <I152>               {\t[    XF86Explorer ] };\
+        key <I153>               {\t[        XF86Send ] };\
+        key <I155>               {\t[        XF86Xfer ] };\
+        key <I156>               {\t[     XF86Launch1 ] };\
+        key <I157>               {\t[     XF86Launch2 ] };\
+        key <I158>               {\t[         XF86WWW ] };\
+        key <I159>               {\t[         XF86DOS ] };\
+        key <I160>               {\t[ XF86ScreenSaver ] };\
+        key <I161>               {\t[ XF86RotateWindows ] };\
+        key <I162>               {\t[    XF86TaskPane ] };\
+        key <I163>               {\t[        XF86Mail ] };\
+        key <I164>               {\t[   XF86Favorites ] };\
+        key <I165>               {\t[  XF86MyComputer ] };\
+        key <I166>               {\t[        XF86Back ] };\
+        key <I167>               {\t[     XF86Forward ] };\
+        key <I169>               {\t[       XF86Eject ] };\
+        key <I170>               {\t[       XF86Eject,       XF86Eject ] };\
+        key <I171>               {\t[   XF86AudioNext ] };\
+        key <I172>               {\t[   XF86AudioPlay,  XF86AudioPause ] };\
+        key <I173>               {\t[   XF86AudioPrev ] };\
+        key <I174>               {\t[   XF86AudioStop,       XF86Eject ] };\
+        key <I175>               {\t[ XF86AudioRecord ] };\
+        key <I176>               {\t[ XF86AudioRewind ] };\
+        key <I177>               {\t[       XF86Phone ] };\
+        key <I179>               {\t[       XF86Tools ] };\
+        key <I180>               {\t[    XF86HomePage ] };\
+        key <I181>               {\t[      XF86Reload ] };\
+        key <I182>               {\t[       XF86Close ] };\
+        key <I185>               {\t[    XF86ScrollUp ] };\
+        key <I186>               {\t[  XF86ScrollDown ] };\
+        key <I187>               {\t[       parenleft ] };\
+        key <I188>               {\t[      parenright ] };\
+        key <I189>               {\t[         XF86New ] };\
+        key <I190>               {\t[            Redo ] };\
+        key <FK13>               {\t[       XF86Tools ] };\
+        key <FK14>               {\t[     XF86Launch5 ] };\
+        key <FK15>               {\t[     XF86Launch6 ] };\
+        key <FK16>               {\t[     XF86Launch7 ] };\
+        key <FK17>               {\t[     XF86Launch8 ] };\
+        key <FK18>               {\t[     XF86Launch9 ] };\
+        key <FK20>               {\t[ XF86AudioMicMute ] };\
+        key <FK21>               {\t[ XF86TouchpadToggle ] };\
+        key <FK22>               {\t[  XF86TouchpadOn ] };\
+        key <FK23>               {\t[ XF86TouchpadOff ] };\
+        key <MDSW>               {\t[     Mode_switch ] };\
+        key <ALT>                {\t[        NoSymbol,           Alt_L ] };\
+        key <META>               {\t[        NoSymbol,          Meta_L ] };\
+        key <SUPR>               {\t[        NoSymbol,         Super_L ] };\
+        key <HYPR>               {\t[        NoSymbol,         Hyper_L ] };\
+        key <I208>               {\t[   XF86AudioPlay ] };\
+        key <I209>               {\t[  XF86AudioPause ] };\
+        key <I210>               {\t[     XF86Launch3 ] };\
+        key <I211>               {\t[     XF86Launch4 ] };\
+        key <I212>               {\t[     XF86LaunchB ] };\
+        key <I213>               {\t[     XF86Suspend ] };\
+        key <I214>               {\t[       XF86Close ] };\
+        key <I215>               {\t[   XF86AudioPlay ] };\
+        key <I216>               {\t[ XF86AudioForward ] };\
+        key <I218>               {\t[           Print ] };\
+        key <I220>               {\t[      XF86WebCam ] };\
+        key <I221>               {\t[ XF86AudioPreset ] };\
+        key <I223>               {\t[        XF86Mail ] };\
+        key <I224>               {\t[   XF86Messenger ] };\
+        key <I225>               {\t[      XF86Search ] };\
+        key <I226>               {\t[          XF86Go ] };\
+        key <I227>               {\t[     XF86Finance ] };\
+        key <I228>               {\t[        XF86Game ] };\
+        key <I229>               {\t[        XF86Shop ] };\
+        key <I231>               {\t[          Cancel ] };\
+        key <I232>               {\t[ XF86MonBrightnessDown ] };\
+        key <I233>               {\t[ XF86MonBrightnessUp ] };\
+        key <I234>               {\t[  XF86AudioMedia ] };\
+        key <I235>               {\t[     XF86Display ] };\
+        key <I236>               {\t[ XF86KbdLightOnOff ] };\
+        key <I237>               {\t[ XF86KbdBrightnessDown ] };\
+        key <I238>               {\t[ XF86KbdBrightnessUp ] };\
+        key <I239>               {\t[        XF86Send ] };\
+        key <I240>               {\t[       XF86Reply ] };\
+        key <I241>               {\t[ XF86MailForward ] };\
+        key <I242>               {\t[        XF86Save ] };\
+        key <I243>               {\t[   XF86Documents ] };\
+        key <I244>               {\t[     XF86Battery ] };\
+        key <I245>               {\t[   XF86Bluetooth ] };\
+        key <I246>               {\t[        XF86WLAN ] };\
+        key <I247>               {\t[         XF86UWB ] };\
+        key <I254>               {\t[        XF86WWAN ] };\
+        key <I255>               {\t[      XF86RFKill ] };\
         modifier_map Shift { <LFSH>, <RTSH> };\
         modifier_map Lock { <CAPS> };\
         modifier_map Control { <LCTL>, <RCTL> };\

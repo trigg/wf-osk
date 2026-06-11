@@ -30,13 +30,13 @@
 #ifdef __cplusplus
 extern "C"
 {
-int os_fd_set_cloexec(int fd);
-int os_socketpair_cloexec(int domain, int type, int protocol, int *sv);
-int os_epoll_create_cloexec(void);
-int os_create_anonymous_file(off_t size);
-#ifdef MISSING_STRCHRNUL
-char * strchrnul(const char *s, int c);
-#endif
+    int os_fd_set_cloexec(int fd);
+    int os_socketpair_cloexec(int domain, int type, int protocol, int *sv);
+    int os_epoll_create_cloexec(void);
+    int os_create_anonymous_file(off_t size);
+    #ifdef MISSING_STRCHRNUL
+    char *strchrnul(const char *s, int c);
+    #endif
 }
 #endif
 

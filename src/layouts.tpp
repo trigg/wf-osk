@@ -54,10 +54,14 @@ for (auto& row : shift_keys)
     {
         key.text = key.text.uppercase();
         if (key.code < USE_SHIFT)
+        {
             key.code |= USE_SHIFT;
+        }
 
         if (key.text == "ABC")
+        {
             key.text = "abc";
+        }
     }
 }
 
