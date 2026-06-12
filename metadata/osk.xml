@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<wf-osk>
+    <plugin name="osk">
+        <_short>Onscreen Keyboard</_short>
+        <category>Shell</category>
+        <option name="autohide" type="bool">
+            <_short>Autohide</_short>
+            <default>true</default>
+        </option>
+        <option name="position" type="string">
+            <_short>Position</_short>
+            <default>bottom</default>
+            <desc>
+                <value>top</value>
+                <_name>Top</_name>
+            </desc>
+            <desc>
+                <value>bottom</value>
+                <_name>Bottom</_name>
+            </desc>
+        </option>
+        <option name="minimal_height" type="int">
+            <_short>Minimal height</_short>
+            <default>100</default>
+        </option>
+        <option name="icon_size" type="int">
+            <_short>Size of icons</_short>
+            <default>24</default>
+        </option>
+        <option name="shape" type="string">
+            <_short>Keyboard shape</_short>
+            <default>ansi</default>
+            <desc>
+                <value>ansi</value>
+                <_name>US ANSI</_name>
+            </desc>
+            <desc>
+                <value>iso</value>
+                <_name>UK ISO</_name>
+            </desc>
+        </option>
+    </plugin>
+</wf-osk>

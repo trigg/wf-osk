@@ -1,11 +1,17 @@
+#include "gtk/gtk.h"
+#include "gtkmm/cssprovider.h"
 #include "gtkmm/gesture.h"
 #include "gtkmm/gestureclick.h"
+#include "gtkmm/stylecontext.h"
 #include "osk.hpp"
+#include <cstdint>
 #include <getopt.h>
 #include <iostream>
 #include <linux/input-event-codes.h>
 
 #include "util/clara.hpp"
+#include <xkbcommon/xkbcommon-names.h>
+#include <xkbcommon/xkbcommon.h>
 
 #define ABC_TOGGLE 0x12345678
 #define NUM_TOGGLE 0x87654321
@@ -23,117 +29,306 @@ int default_width  = 800;
 int default_height = 400;
 int headerbar_size = 60;
 
-std::string anchor;
+std::string anchor = "bottom";
 
-KeyButton::KeyButton(Key key, int width, int height)
+std::string Keyboard::get_keycap_symbol(const xkb_keysym_t *sym)
 {
-    this->code = key.code;
+    switch (*sym)
+    {
+      case XKB_KEY_Left:
+        return "←";
 
-    this->button.set_size_request(width, height);
-    this->button.set_label(key.text);
+      case XKB_KEY_Right:
+        return "→";
 
-    click_gesture = Gtk::GestureClick::create();
+      case XKB_KEY_Up:
+        return "↑";
 
-    click_gesture->signal_pressed().connect(
-        sigc::mem_fun(*this, &KeyButton::on_pressed));
-    click_gesture->signal_released().connect(
-        sigc::mem_fun(*this, &KeyButton::on_released));
+      case XKB_KEY_Down:
+        return "↓";
 
-    this->button.add_controller(click_gesture);
+      case XKB_KEY_BackSpace:
+        return "⌫";
+
+      case XKB_KEY_Delete:
+        return "⌦";
+
+      case XKB_KEY_Return:
+        return "↵";
+
+      case XKB_KEY_Tab:
+        return "⇥";
+
+      case XKB_KEY_Shift_L:
+      case XKB_KEY_Shift_R:
+        return "⇧";
+
+      case XKB_KEY_Control_L:
+      case XKB_KEY_Control_R:
+        return "⌃";
+
+      case XKB_KEY_Alt_L:
+      case XKB_KEY_Alt_R:
+        return "⌥";
+
+      case XKB_KEY_Caps_Lock:
+        return "⇪";
+
+      case XKB_KEY_Super_L:
+      case XKB_KEY_Super_R:
+        return "⌘";
+
+      case XKB_KEY_Escape:
+        return "ESC";
+
+      case XKB_KEY_space:
+        return "␣";
+
+      default:
+        return "";
+    }
 }
 
-void KeyButton::on_pressed(int button, double x, double y)
+void Keyboard::bind_key(struct xkb_keymap *keymap, xkb_keycode_t kc, void *user_data)
 {
-    std::cout << "Pressed" << std::endl;
-    auto& keyboard = Keyboard::get();
-    if (IS_COMMAND(this->code))
+    if (kc < 8)
     {
         return;
     }
 
-    click_gesture->set_state(Gtk::EventSequenceState::CLAIMED);
-
-    if (this->code & USE_SHIFT)
+    Keyboard *instance = static_cast<Keyboard*>(user_data);
+    const char *name   = xkb_keymap_key_get_name(keymap, kc);
+    if (!name)
     {
-        keyboard.get_device().set_shift(true);
+        return;
     }
 
-    keyboard.get_device().send_key(this->code & ~(USE_SHIFT),
-        WL_KEYBOARD_KEY_STATE_PRESSED);
+    std::string target_id = "key_";
+    target_id += name;
+    if (instance->builder->get_object(target_id) != nullptr)
+    {
+        auto button = instance->builder->get_widget<Gtk::Button>(target_id);
+
+        auto update_label = [=] ()
+        {
+            struct xkb_state *temp_state = xkb_state_new(keymap);
+            if (!temp_state)
+            {
+                return;
+            }
+
+            auto depressed  = instance->vk->get_depressed_modifiers();
+            auto layout_idx = instance->vk->get_current_layout();
+
+            xkb_state_update_mask(
+                temp_state,
+                depressed,
+                0,
+                0,
+                0,
+                0,
+                0);
+            xkb_layout_index_t num_layouts = xkb_keymap_num_layouts(keymap);
+            if (layout_idx >= num_layouts)
+            {
+                std::cerr << "Invalid layout idx " << layout_idx << " : Max " << num_layouts << std::endl;
+                return;
+            }
+
+            xkb_level_index_t level = xkb_state_key_get_level(temp_state, kc, layout_idx);
+            if (level == XKB_LEVEL_INVALID)
+            {
+                return;
+            }
+
+            const char *layout_name = xkb_keymap_layout_get_name(keymap, layout_idx);
+
+            const xkb_keysym_t *syms;
+            int num_syms = xkb_keymap_key_get_syms_by_level(keymap, kc,
+                layout_idx, level, &syms);
+            if (num_syms > 0)
+            {
+                auto symbol = instance->get_keycap_symbol(syms);
+
+                if (!symbol.empty())
+                {
+                    if (symbol.compare("␣") == 0)
+                    {
+                        /* TODO Option*/
+                        const char *layout_name = xkb_keymap_layout_get_name(keymap, layout_idx);
+                        button->set_label(symbol + " (" + layout_name + ")");
+                    } else
+                    {
+                        button->set_label(symbol);
+                    }
+
+                    return;
+                }
+            }
+
+            char buffer[7];
+
+            int bytes_written = xkb_keysym_to_utf8(*syms, buffer, sizeof(buffer));
+
+            if (bytes_written > 0)
+            {
+                std::string label = std::string(buffer, bytes_written);
+                button->set_label(label);
+            }
+        };
+        /* Set a label and update every state change */
+        update_label();
+        instance->signals.push_back(instance->vk->signal_modifiers_changed().connect([=] ()
+        {
+            update_label();
+        }));
+
+        if (!instance->bind_toggle_modifier(button, std::string(name)))
+        {
+            /* A non-modifier key */
+            auto click_gesture = Gtk::GestureClick::create();
+
+            instance->signals.push_back(click_gesture->signal_pressed().connect(
+                [=] (int button, double x, double y)
+            {
+                auto& keyboard = Keyboard::get();
+                auto code = kc - 8;
+
+                if (IS_COMMAND(code))
+                {
+                    return;
+                }
+
+                click_gesture->set_state(Gtk::EventSequenceState::CLAIMED);
+
+                keyboard.get_device().send_key(code & ~(USE_SHIFT),
+                    WL_KEYBOARD_KEY_STATE_PRESSED);
+            }));
+            instance->signals.push_back(click_gesture->signal_released().connect(
+                [=] (int button, double x, double y)
+            {
+                auto& keyboard = Keyboard::get();
+                auto code = kc - 8;
+
+                if (IS_COMMAND(code))
+                {
+                    return keyboard.handle_action(code);
+                }
+
+                keyboard.get_device().send_key(code & ~(USE_SHIFT),
+                    WL_KEYBOARD_KEY_STATE_RELEASED);
+            }));
+
+            button->add_controller(click_gesture);
+        }
+    }
 }
 
-void KeyButton::on_released(int button, double x, double y)
+bool Keyboard::bind_toggle_modifier(Gtk::Button *button, std::string name)
 {
-    std::cout << "Released" << std::endl;
-    auto& keyboard = Keyboard::get();
-    if (IS_COMMAND(this->code))
+    /* Code path for modifier keys. For now we latch them Only. Awaiting bug reports from people who
+     * expect to send a CTRl alone etc */
+    std::string modifier_name = "";
+    if ((name == "RCTL") || (name == "LCTL"))
     {
-        return keyboard.handle_action(this->code);
+        modifier_name = XKB_MOD_NAME_CTRL;
+    } else if ((name == "LFSH") || (name == "RFSH"))
+    {
+        modifier_name = XKB_MOD_NAME_SHIFT;
+    } else if ((name == "LALT") || (name == "RALT"))
+    {
+        modifier_name = XKB_MOD_NAME_ALT;
+    } else if ((name == "LWIN") || (name == "RWIN"))
+    {
+        modifier_name = XKB_MOD_NAME_LOGO;
+    } else if (name == "CAPS")
+    {
+        modifier_name = XKB_MOD_NAME_CAPS;
+    } else if (name == "NMLK")
+    {
+        modifier_name = XKB_MOD_NAME_NUM;
+    } else
+    {
+        std::cout << name << " Not modifier " << std::endl;
+        return false;
     }
 
-    if (this->code & USE_SHIFT)
+    if (modifier_name.empty())
     {
-        keyboard.get_device().set_shift(false);
+        return false;
     }
 
-    keyboard.get_device().send_key(this->code & ~(USE_SHIFT),
-        WL_KEYBOARD_KEY_STATE_RELEASED);
-}
+    auto click_gesture = Gtk::GestureClick::create();
 
-KeyboardRow::KeyboardRow(std::vector<Key> keys,
-    int width, int height)
-{
-    double sum = 0;
-    for (auto& key : keys)
+    instance->signals.push_back(click_gesture->signal_pressed().connect(
+        [=] (int button, double x, double y)
     {
-        sum += key.width;
-    }
-
-    box.set_spacing(spacing);
-    int total_spacing = std::min((int)keys.size() - 1, 0) * spacing;
-    int total_buttons = width - total_spacing;
-
-    for (auto& key : keys)
+        click_gesture->set_state(Gtk::EventSequenceState::CLAIMED);
+    }));
+    instance->signals.push_back(click_gesture->signal_released().connect(
+        [=] (int button, double x, double y)
     {
-        this->keys.emplace_back(std::make_unique<KeyButton>(key, int(key.width / sum * total_buttons),
-            height));
-        this->box.append(this->keys.back()->button);
-    }
-}
+        vk->toggle_modifier(modifier_name);
+    }));
 
-KeyboardLayout::KeyboardLayout(std::vector<std::vector<Key>> keys,
-    int32_t width, int32_t height)
-{
-    box.set_orientation(Gtk::Orientation::VERTICAL);
-    box.set_spacing(spacing);
-    int total_spacing = std::min((int)keys.size() - 1, 0) * spacing;
-
-    int row_height = (height - total_spacing) / keys.size();
-    for (auto& row : keys)
+    instance->signals.push_back(vk->signal_modifiers_changed().connect([=] ()
     {
-        this->rows.emplace_back(
-            std::make_unique<KeyboardRow>(row, width, row_height));
-        this->box.append(this->rows.back()->box);
-    }
+        if (vk->is_modifier_pressed(modifier_name))
+        {
+            button->add_css_class("locked");
+        } else
+        {
+            button->remove_css_class("locked");
+        }
+    }));
+    button->add_controller(click_gesture);
+    return true;
 }
 
 void Keyboard::init_layouts()
 {
-    /* Key layouts are defined in layouts.tpp,
-     * it defines default_keys, shift_keys, numeric_keys */
-#include "layouts.tpp"
+    std::cout << "init Layout" << std::endl;
+    /* TODO FIX PATH PREFIX */
+    std::string xml_filepath = "/usr/share/wf-osk/layouts/" + layout_name + ".xml";
+    if (m_current_layout)
+    {
+        box.remove(*m_current_layout);
+        m_current_layout = nullptr;
+        m_instantiated_keys.clear();
+        for (auto signal : signals)
+        {
+            signal.disconnect();
+        }
 
-    this->default_layout = std::make_unique<KeyboardLayout>(default_keys, default_width, default_height);
+        signals.clear();
+    }
 
-    this->shift_layout = std::make_unique<KeyboardLayout>(shift_keys, default_width, default_height);
+    if (!vk->valid())
+    {
+        std::cout << "Invalid virtual keyboard state. No layout" << std::endl;
+        return;
+    }
 
-    this->numeric_layout = std::make_unique<KeyboardLayout>(numeric_keys, default_width, default_height);
-}
+    try {
+        builder = Gtk::Builder::create_from_file(xml_filepath);
+        m_current_layout = builder->get_widget<Gtk::Box>("keyboard_main");
+        if (!m_current_layout)
+        {
+            std::cerr << "CRITICAL: 'keyboard_grid' target is missing or not a Gtk::Fixed layout!" <<
+                std::endl;
+            return;
+        }
 
-void Keyboard::set_layout(KeyboardLayout *new_layout)
-{
-    this->current_layout = new_layout;
-    window->set_widget(new_layout->box);
+        box.append(*m_current_layout);
+
+        xkb_keymap_key_for_each(vk->get_keymap(), &Keyboard::bind_key, this);
+        m_active_layout_path = xml_filepath;
+    } catch (const Glib::Error& ex)
+    {
+        std::cerr << "XML Parse Exception Encountered: " << ex.what() << std::endl;
+    }
+
+    window->set_widget(box);
 }
 
 Keyboard::Keyboard()
@@ -141,9 +336,14 @@ Keyboard::Keyboard()
     window = std::make_unique<WaylandWindow>(default_width, default_height, anchor, headerbar_size);
     vk     = std::make_unique<VirtualKeyboardDevice>();
 
-    init_layouts();
-    set_layout(default_layout.get());
+    vk->signal_layer_changed().connect([=] ()
+    {
+        init_layouts();
+    });
 }
+
+Keyboard::~Keyboard()
+{}
 
 std::unique_ptr<Keyboard> Keyboard::instance;
 void Keyboard::create()
@@ -178,21 +378,17 @@ Gtk::Window& Keyboard::get_window()
 
 void Keyboard::handle_action(uint32_t action)
 {
-    if (action == ABC_TOGGLE)
-    {
-        if (current_layout == default_layout.get())
-        {
-            set_layout(shift_layout.get());
-        } else
-        {
-            set_layout(default_layout.get());
-        }
-    }
+    /* TODO Actions*/
+}
 
-    if (action == NUM_TOGGLE)
-    {
-        set_layout(numeric_layout.get());
-    }
+void Keyboard::activate()
+{
+    window->show();
+}
+
+void Keyboard::deactivate()
+{
+    window->hide();
 }
 }
 }
@@ -229,6 +425,18 @@ int main(int argc, char **argv)
     app->signal_activate().connect([app] ()
     {
         app->add_window(wf::osk::Keyboard::get().get_window());
+        app->hold();
+        wf::osk::Keyboard::get().get_window().hide();
+
+        auto css_provider = Gtk::CssProvider::create();
+        css_provider->load_from_data(
+            "button.depressed, button.depressed:hover { \
+                    background-color: alpha(currentColor, 0.12); \
+                    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.25); \
+                    background-image: none; \
+                  }");
+        Gtk::StyleContext::add_provider_for_display(wf::osk::Keyboard::get().get_window().get_display(),
+            css_provider, GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
     });
     return app->run();
 }

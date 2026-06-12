@@ -1,0 +1,1 @@
+install_data('osk.xml', install_dir: metadata_dir)

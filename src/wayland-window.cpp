@@ -1,5 +1,7 @@
 #include "wayland-window.hpp"
 #include "gtkmm/enums.h"
+#include "virtual-keyboard-unstable-v1-client-protocol.h"
+#include "input-method-unstable-v2-client-protocol.h"
 #include <iostream>
 #include <algorithm>
 #include <gtkmm.h>
@@ -18,7 +20,6 @@ static void registry_add_object(void *data, struct wl_registry *registry,
     uint32_t name, const char *interface, uint32_t version)
 {
     auto display = static_cast<WaylandDisplay*>(data);
-
     if (strcmp(interface, zwf_shell_manager_v2_interface.name) == 0)
     {
         display->zwf_manager =
@@ -31,6 +32,12 @@ static void registry_add_object(void *data, struct wl_registry *registry,
         display->vk_manager = (zwp_virtual_keyboard_manager_v1*)
             wl_registry_bind(registry, name,
             &zwp_virtual_keyboard_manager_v1_interface, 1u);
+    }
+
+    if (strcmp(interface, zwp_input_method_manager_v2_interface.name) == 0)
+    {
+        display->im_manager = (zwp_input_method_manager_v2*)wl_registry_bind(
+            registry, name, &zwp_input_method_manager_v2_interface, 1u);
     }
 }
 
@@ -66,6 +73,12 @@ WaylandDisplay::WaylandDisplay()
     {
         std::cerr << "Compositor doesn't support the virtual-keyboard-v1 " <<
             "protocol, exiting" << std::endl;
+        std::exit(-1);
+    }
+
+    if (!im_manager)
+    {
+        std::cerr << "Compositor doesn't support the input-method-v2 protocol, exiting" << std::endl;
         std::exit(-1);
     }
 }
@@ -153,24 +166,24 @@ void WaylandWindow::init_headerbar(int headerbar_size)
     }
 
     close_button.set_image_from_icon_name("window-close-symbolic");
-    close_button.signal_clicked().connect([=] ()
+    signals.push_back(close_button.signal_clicked().connect([=] ()
     {
-        this->get_application()->quit();
-    }, true);
+        std::exit(0);
+    }, true));
 
     top_button.set_image_from_icon_name("pan-up-symbolic");
-    top_button.signal_clicked().connect([=] ()
+    signals.push_back(top_button.signal_clicked().connect([=] ()
     {
         gtk_layer_set_anchor(this->gobj(), GTK_LAYER_SHELL_EDGE_TOP, true);
         gtk_layer_set_anchor(this->gobj(), GTK_LAYER_SHELL_EDGE_BOTTOM, false);
-    }, true);
+    }, true));
 
     bottom_button.set_image_from_icon_name("pan-down-symbolic");
-    bottom_button.signal_clicked().connect([=] ()
+    signals.push_back(bottom_button.signal_clicked().connect([=] ()
     {
         gtk_layer_set_anchor(this->gobj(), GTK_LAYER_SHELL_EDGE_TOP, false);
         gtk_layer_set_anchor(this->gobj(), GTK_LAYER_SHELL_EDGE_BOTTOM, true);
-    }, true);
+    }, true));
 
     // setup headerbar layout
     headerbar_box.set_size_request(-1, headerbar_size);
@@ -190,6 +203,14 @@ WaylandWindow::WaylandWindow(int width, int height, std::string anchor, int head
     init_headerbar(headerbar_size);
     // setup gtk layer shell
     init(width, height, anchor);
+}
+
+WaylandWindow::~WaylandWindow()
+{
+    for (auto signal : signals)
+    {
+        signal.disconnect();
+    }
 }
 
 void WaylandWindow::set_widget(Gtk::Widget& w)

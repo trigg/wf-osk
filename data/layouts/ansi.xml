@@ -1,0 +1,426 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+    <requires lib="gtk" version="4.0" />
+    <object class="GtkBox" id="keyboard_main">
+        <property name="orientation">GTK_ORIENTATION_VERTICAL</property>
+        <property name="spacing">10</property>
+        <property name="vexpand">true</property>
+        <property name="hexpand">true</property>
+        <child>
+            <object class="GtkBox" id="row_1">
+                <property name="orientation">GTK_ORIENTATION_HORIZONTAL</property>
+                <property name="spacing">10</property>
+                <child>
+                    <object class="GtkButton" id="key_TLDE">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AE01">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AE02">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AE03">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AE04">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AE05">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AE06">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AE07">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AE08">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AE09">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AE10">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AE11">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AE12">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_BKSP">
+                        <property name="width-request">95</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+            </object>
+        </child>
+        <child>
+            <object class="GtkBox" id="row_2">
+                <property name="orientation">GTK_ORIENTATION_HORIZONTAL</property>
+                <property name="spacing">10</property>
+                <property name="vexpand">true</property>
+                <property name="hexpand">true</property>
+                <child>
+                    <object class="GtkButton" id="key_TAB">
+                        <property name="width-request">80</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AD01">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AD02">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AD03">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AD04">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AD05">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AD06">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AD07">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AD08">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AD09">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AD10">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AD11">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AD12">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_BKSL">
+                        <property name="width-request">80</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+            </object>
+        </child>
+        <child>
+            <object class="GtkBox" id="row_3">
+                <property name="orientation">GTK_ORIENTATION_HORIZONTAL</property>
+                <property name="spacing">10</property>
+                <property name="vexpand">true</property>
+                <property name="hexpand">true</property>
+                <child>
+                    <object class="GtkButton" id="key_CAPS">
+                        <property name="width-request">95</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AC01">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AC02">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AC03">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AC04">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AC05">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AC06">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AC07">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AC08">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AC09">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AC10">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AC11">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_RTRN">
+                        <property name="width-request">115</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+            </object>
+        </child>
+        <child>
+            <object class="GtkBox" id="row_4">
+                <property name="orientation">GTK_ORIENTATION_HORIZONTAL</property>
+                <property name="spacing">10</property>
+                <property name="vexpand">true</property>
+                <property name="hexpand">true</property>
+                <child>
+                    <object class="GtkButton" id="key_LFSH">
+                        <property name="width-request">125</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AB01">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AB02">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AB03">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AB04">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AB05">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AB06">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AB07">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AB08">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AB09">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_AB10">
+                        <property name="width-request">50</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_UP">
+                        <property name="width-request">65</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+            </object>
+        </child>
+        <child>
+            <object class="GtkBox" id="row_5">
+                <property name="orientation">GTK_ORIENTATION_HORIZONTAL</property>
+                <property name="vexpand">true</property>
+                <property name="hexpand">true</property>
+                <property name="spacing">10</property>
+                <child>
+                    <object class="GtkButton" id="key_LCTL">
+                        <property name="width-request">65</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_LWIN">
+                        <property name="width-request">65</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_LALT">
+                        <property name="width-request">64</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_SPCE">
+                        <property name="width-request">340</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_RALT">
+                        <property name="width-request">65</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_RWIN">
+                        <property name="width-request">65</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_RCTL">
+                        <property name="width-request">65</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_LEFT">
+                        <property name="width-request">65</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_DOWN">
+                        <property name="width-request">65</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+                <child>
+                    <object class="GtkButton" id="key_RGHT">
+                        <property name="width-request">65</property>
+                        <property name="height-request">50</property>
+                    </object>
+                </child>
+            </object>
+        </child>
+    </object>
+</interface>

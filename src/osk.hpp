@@ -1,15 +1,14 @@
 #pragma once
 
 #include <string>
-#include <vector>
 #include <memory>
 
 #include <gtkmm.h>
-
-#include "gtkmm/enums.h"
-#include "gtkmm/gestureclick.h"
+#include "sigc++/connection.h"
 #include "virtual-keyboard.hpp"
 #include "wayland-window.hpp"
+#include <xkbcommon/xkbcommon.h>
+
 
 namespace wf
 {
@@ -17,66 +16,41 @@ namespace osk
 {
 extern int spacing;
 
-struct Key
-{
-    uint32_t code;
-    Glib::ustring text;
-    double width;
-};
-
-struct KeyButton
-{
-    Gtk::Button button;
-
-    /* keycode as in linux/input-event-codes.h */
-    uint32_t code;
-    KeyButton(Key key, int width, int height);
-
-  private:
-    void on_pressed(int, double, double);
-    void on_released(int, double, double);
-    std::shared_ptr<Gtk::GestureClick> click_gesture;
-};
-
-struct KeyboardRow
-{
-    Gtk::Box box;
-    std::vector<std::unique_ptr<KeyButton>> keys;
-
-    KeyboardRow(std::vector<Key> keys,
-        int width, int height);
-};
-
-struct KeyboardLayout
-{
-    Gtk::Box box;
-    std::vector<std::unique_ptr<KeyboardRow>> rows;
-
-    KeyboardLayout(std::vector<std::vector<Key>> keys,
-        int32_t width, int32_t height);
-};
-
 class Keyboard
 {
-    std::unique_ptr<KeyboardLayout> default_layout, shift_layout,
-        numeric_layout;
-    KeyboardLayout *current_layout = nullptr;
     void init_layouts();
-    void set_layout(KeyboardLayout *new_layout);
+
+    std::vector<sigc::connection> signals;
 
     std::unique_ptr<WaylandWindow> window;
-    std::unique_ptr<VirtualKeyboardDevice> vk;
+    std::unique_ptr<VirtualKeyboardDevice> vk = nullptr;
     Keyboard();
 
+    Gtk::Box *m_current_layout = nullptr;
+    Gtk::Box box;
+    std::map<uint32_t, Gtk::Button*> m_instantiated_keys;
+    std::string m_active_layout_path;
     static std::unique_ptr<Keyboard> instance;
+    void refresh_labels_from_xkb();
+
+    std::string layout_name = "iso";
+
+    std::string get_keycap_symbol(const xkb_keysym_t *sym);
 
   public:
+    static void bind_key(struct xkb_keymap *keymap, xkb_keycode_t kc, void *user_data);
+    bool bind_toggle_modifier(Gtk::Button *button, std::string name);
     static void create();
     static Keyboard& get();
+    Glib::RefPtr<Gtk::Builder> builder;
 
     void handle_action(uint32_t action);
     VirtualKeyboardDevice& get_device();
     Gtk::Window& get_window();
+    ~Keyboard();
+
+    void activate();
+    void deactivate();
 };
 }
 }

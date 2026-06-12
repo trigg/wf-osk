@@ -1,0 +1,3 @@
+[submodule "wf-json"]
+	path = subprojects/wf-json
+	url = git@github.com:WayfireWM/wf-json.git

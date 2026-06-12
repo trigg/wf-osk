@@ -15,8 +15,9 @@ wayland_scanner_client = generator(
 )
 
 client_protocols = [
-    ['wayfire-shell-unstable-v2.xml'],
-    ['virtual-keyboard-unstable-v1.xml']
+	['wayfire-shell-unstable-v2.xml'],
+	['virtual-keyboard-unstable-v1.xml'],
+	['input-method-unstable-v2.xml'],
 ]
 
 wl_protos_src = []
@@ -28,8 +29,11 @@ foreach p : client_protocols
 	wl_protos_src += wayland_scanner_code.process(xml)
 endforeach
 
-lib_wl_protos = static_library('wl_protos', wl_protos_src + wl_protos_headers,
-	dependencies: [wayland_client]) # for the include directory
+lib_wl_protos = static_library(
+	'wl_protos',
+	wl_protos_src + wl_protos_headers,
+	dependencies: [wayland_client],
+) # for the include directory
 
 wf_protos = declare_dependency(
 	link_with: lib_wl_protos,

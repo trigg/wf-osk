@@ -5,8 +5,10 @@
 #include <gtkmm/window.h>
 #include <gtkmm/gesturedrag.h>
 #include <gtkmm/headerbar.h>
+#include <vector>
 #include <wayfire-shell-unstable-v2-client-protocol.h>
 #include <virtual-keyboard-unstable-v1-client-protocol.h>
+#include <input-method-unstable-v2-client-protocol.h>
 
 #define OSK_SPACING 8
 static constexpr int32_t ANCHOR_PINNED_BOTTOM = -2;
@@ -22,10 +24,12 @@ class WaylandDisplay
 
     zwf_shell_manager_v2 *zwf_manager = nullptr;
     zwp_virtual_keyboard_manager_v1 *vk_manager = nullptr;
+    zwp_input_method_manager_v2 *im_manager     = nullptr;
 };
 
 class WaylandWindow : public Gtk::Window
 {
+    std::vector<sigc::connection> signals;
     zwf_surface_v2 *wf_surface = nullptr;
 
     Gtk::Widget *current_widget = nullptr;
@@ -43,6 +47,7 @@ class WaylandWindow : public Gtk::Window
 
   public:
     WaylandWindow(int width, int height, std::string anchor, int headerbar_size);
+    ~WaylandWindow();
     void set_widget(Gtk::Widget& w);
 };
 }
